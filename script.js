@@ -7,62 +7,77 @@ function getComputerChoice(choice){
     }else if(choice>0.33 && choice<=0.66){
         return "paper";
     }else{
-        return "scissor";
+        return "scissors";
     }
 }
-function getHumanChoice(){
-    let inp=(prompt("Enter your choice !"));
-    return inp;
-}
-function playRound(humanchoice,computerchoice){
-      let hchoice=humanchoice.toLowerCase();
-      if (hchoice=='rock' && computerchoice=='scissor'){
-        console.log("You Win! Rock beats Scissor");
-        HumanScore++;
-        flag=2;
-      }else if (hchoice=='paper' && computerchoice=='rock'){
-        console.log("You Win! paper beats rock");
-        HumanScore++;
-        flag=2;
-      }else if (hchoice=='scissor' && computerchoice=='paper'){
-        console.log("You Win! scissor beats paper");
-        HumanScore++;
-        flag=2;
-      }else if (hchoice=='rock' && computerchoice=='paper'){
-        console.log("You Lose! paper beats rock");
-        ComputerScore++;
-        flag=2;
-      }else if (hchoice=='paper' && computerchoice=='scissor'){
-        console.log("You Lose! scissor beats paper");
-        ComputerScore++;
-        flag=2;
-      }else if (hchoice=='scissor' && computerchoice=='rock'){
-        console.log("You Lose! rock beats scissor");
-        ComputerScore++;
-        flag=2;
-      }else if(hchoice==computerchoice){
-        console.log("Draw! Retry again to test your Luck!");
-        flag=1;
-      }
-}
-    function playGame(){
-        let i=0;
-        for(i=0;i<5;i++){
-            let value = Math.random();
-            let returned=getComputerChoice(value);
-            playRound(getHumanChoice(),returned);
-            if(flag==1){
-                i--;
-                continue;
-            }
-            else{
-            console.log("Player - " + HumanScore +"  Computer - " + ComputerScore );
-            }
-        }
-        if(HumanScore>ComputerScore){
-            console.log("Player Wins!");
-        }else if(ComputerScore>HumanScore){
-            console.log("Computer Beats your ahh");
-        }
+function playRound(humanChoice, computerChoice) {
+
+    if (humanChoice === computerChoice) {
+        return "It's a tie!";
     }
-    playGame();
+
+    if (
+        (humanChoice === "rock" && computerChoice === "scissors") ||
+        (humanChoice === "paper" && computerChoice === "rock") ||
+        (humanChoice === "scissors" && computerChoice === "paper")
+    ) {
+        HumanScore++;
+        return "You win!";
+    } else {
+        ComputerScore++;
+        return "Computer wins!";
+    }
+}
+const buttons = document.querySelectorAll(".buttons button");
+const Score = document.querySelector(".score");
+const score = document.getElementById("score");
+const head = document.getElementById("head");
+const winnerText = document.getElementById("winner");
+const playAgain = document.querySelector(".play-again");
+const computerCard = document.getElementById("computerCard");
+const playerCard = document.getElementById("playerCard");
+winnerText.textContent = "First to Five points wins !";
+score.textContent = "score";
+playAgain.style.display = "none";
+playAgain.textContent = "Play Again ?";
+buttons.forEach((button) => {
+  button.addEventListener("click",() => {
+    const computerChoice = getComputerChoice(Math.random());
+    const humanChoice = button.id;
+    const winner = playRound(humanChoice,computerChoice);
+    computerCard.src =`IMAGES/${computerChoice}.png`;
+    playerCard.src =`IMAGES/${humanChoice}.png`;
+    if(HumanScore==5){
+      winnerText.textContent = `Game Won ! , but well you just beat a clanker :)`;
+      playAgain.style.display = "block";
+      buttons.forEach((button) => {
+        button.disabled = true;
+      })
+    }
+    else if(ComputerScore==5){
+      winnerText.textContent = `Game Over ! Yikes you lost against a Clanker?`;
+      playAgain.style.display = "block";
+      buttons.forEach((button) => {
+        button.disabled = true;
+      })
+    }
+    else{
+      winnerText.textContent = winner;
+    }
+    head.textContent = `Human: ${HumanScore} | Computer: ${ComputerScore}`;
+    
+  })
+})
+playAgain.addEventListener("click",() =>{
+    HumanScore = 0;
+    ComputerScore = 0;
+    winnerText.textContent = "";
+    buttons.forEach((button) =>{
+        button.disabled = false;
+    })
+    head.textContent = `Human: ${HumanScore} | Computer: ${ComputerScore}`;
+    playAgain.style.display = "none";
+    winnerText.textContent = "First to Five points wins !";
+    computerCard.src =`IMAGES/Monochrome Joker Card Placeholder.png`;
+    playerCard.src =`IMAGES/Monochrome Joker Card Placeholder.png`;
+})

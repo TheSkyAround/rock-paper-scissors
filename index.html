@@ -2,10 +2,58 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock-Paper-Scissor</title>
+    <script src ="script.js" defer></script>
 </head>
 <body>
-    <script src="script.js"></script>
+    <div class="body">
+        <div class="top">
+            <div class="header">
+                ROCK PAPER SCISSORS
+            </div>
+            <div class="scores">
+                Who will win? Test your Luck against a Clanker :)
+            </div>
+        </div>
+        <div class="score">
+            <div id="score"></div>
+            <div id="head"></div>
+            <div id="winner"></div>
+            
+        </div>
+        <div class="computer"> 
+            <div class="currentComp">
+                <button class = "joker">
+                    <img id="computerCard" src="IMAGES/Monochrome Joker Card Placeholder.png">
+                    computer
+                </button>
+            </div>
+            <div class="currentPlayer">
+                <button class =joker id ="joker">
+                    <img id="playerCard" src="IMAGES/Monochrome Joker Card Placeholder.png">
+                    player
+                </button>
+            </div>
+        </div>
+        <div class="player">
+            <div class="button">
+                Choose Your Weapon!
+            </div>
+            <div class="buttons">
+                <button id="rock">
+                    <img src="./IMAGES/rock.png">
+                    ROCK</button>
+                <button id="paper">
+                    <img src="./IMAGES/paper.png">
+                    PAPER</button>
+                <button id="scissors">
+                    <img src="./IMAGES/scissors.png">
+                    SCISSORS</button>
+            </div>   
+        </div> 
+    </div>        
+    <button class="play-again">Play Again?</button>
 </body>
 </html>
